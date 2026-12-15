@@ -39,7 +39,7 @@ class User(AbstractUser):
 
     class Meta:
         verbose_name="пользователь"
-        verbose_nam_plural="Пользователи"
+        verbose_name_plural="Пользователи"
         ordering = ['-date_joined']
         constraints = [
             models.UniqueConstraint(
