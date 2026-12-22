@@ -240,3 +240,28 @@ class ProductVariant(models.Model):
                 (self.old_price - self.price) / self.old_price * 100
             )
         return 0
+
+
+class ProductImage(models.Model):
+    product = models.ForeignKey(
+        Product, on_delete=models.CASCADE,
+        related_name='images', verbose_name="Товар"
+    )
+    image = models.ImageField(
+        upload_to='catalog/products/%Y/%m/',
+        verbose_name="Фото"
+    )
+    alt_text = models.CharField(
+        blank=True, max_length=255, verbose_name="Описание фото"
+    )
+    sort_order = models.PositiveSmallIntegerField(
+        default=0, verbose_name="Порядок сортировки"
+    )
+
+    class Meta:
+        verbose_name = 'фото товара'
+        verbose_name_plural = 'Фотки товаров'
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return f"{self.product.name} {self.id}"
